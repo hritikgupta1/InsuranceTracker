@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="8dp"
+    android:padding="12dp"
+    android:orientation="vertical"
+    android:background="@drawable/card_bg">
+
+    <!-- BANK + FD -->
+    <TextView
+        android:id="@+id/title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="SBI (FD123)"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:textColor="#333"/>
+
+    <!-- AMOUNT -->
+    <TextView
+        android:id="@+id/amount"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="₹ 50000"
+        android:textSize="16sp"
+        android:textColor="#2E7D32"
+        android:layout_marginTop="4dp"/>
+
+    <TextView
+        android:id="@+id/openDate"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Opening: 01/01/2024"
+        android:textSize="13sp"
+        android:textColor="#666"
+        android:layout_marginTop="4dp"/>
+
+    <TextView
+        android:id="@+id/maturityDate"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Maturity: 01/01/2025"
+        android:textSize="13sp"
+        android:textColor="#666"/>
+
+    <!-- DAYS LEFT -->
+    <TextView
+        android:id="@+id/daysLeft"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="120 days left"
+        android:textSize="14sp"
+        android:textColor="#555"
+        android:layout_marginTop="2dp"/>
+
+
+
+    <!-- BUTTONS -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginTop="10dp">
+
+        <Button
+            android:id="@+id/editBtn"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Edit"
+            android:backgroundTint="#64B5F6"
+            android:textColor="@android:color/white"/>
+
+        <Button
+            android:id="@+id/deleteBtn"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Delete"
+            android:backgroundTint="#E57373"
+            android:textColor="@android:color/white"
+            android:layout_marginStart="8dp"/>
+
+    </LinearLayout>
+
+</LinearLayout>

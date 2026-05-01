@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "129095702501",
+    "project_id": "insurancetracker-bbeb5",
+    "storage_bucket": "insurancetracker-bbeb5.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:129095702501:android:09cdd4bc0f3ce8ee04410c",
+        "android_client_info": {
+          "package_name": "com.example.insurancetracker"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAtco_bXcmFpXizwIu6xK8nuK0jqEjc_FM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
