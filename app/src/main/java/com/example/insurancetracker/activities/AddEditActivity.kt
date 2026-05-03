@@ -6,6 +6,7 @@ import android.widget.*
 import androidx.appcompat.app.AppCompatActivity
 import com.example.insurancetracker.R
 import com.google.firebase.firestore.FirebaseFirestore
+import com.google.firebase.auth.FirebaseAuth
 import java.util.*
 
 class AddEditActivity : AppCompatActivity() {
@@ -74,7 +75,15 @@ class AddEditActivity : AppCompatActivity() {
 
         save.setOnClickListener {
 
+            val userId = FirebaseAuth.getInstance().currentUser?.uid
+
+            if (userId == null) {
+                Toast.makeText(this, "User not logged in", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+
             val data = hashMapOf(
+                "userId" to userId,   // 🔥 IMPORTANT
                 "bankName" to bank.text.toString(),
                 "fdNo" to fd.text.toString(),
                 "principalAmount" to principal.text.toString(),

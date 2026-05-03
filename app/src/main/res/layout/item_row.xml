@@ -7,15 +7,25 @@
     android:orientation="vertical"
     android:background="@drawable/card_bg">
 
-    <!-- BANK + FD -->
+    <!-- BANK NAME -->
     <TextView
         android:id="@+id/title"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="SBI (FD123)"
+        android:text="SBI"
         android:textSize="18sp"
         android:textStyle="bold"
         android:textColor="#333"/>
+
+    <!-- ✅ NEW: REF NO -->
+    <TextView
+        android:id="@+id/refNo"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Ref No: 12345"
+        android:textSize="14sp"
+        android:textColor="#555"
+        android:layout_marginTop="2dp"/>
 
     <!-- AMOUNT -->
     <TextView
@@ -27,6 +37,7 @@
         android:textColor="#2E7D32"
         android:layout_marginTop="4dp"/>
 
+    <!-- OPEN DATE -->
     <TextView
         android:id="@+id/openDate"
         android:layout_width="wrap_content"
@@ -36,6 +47,7 @@
         android:textColor="#666"
         android:layout_marginTop="4dp"/>
 
+    <!-- MATURITY DATE -->
     <TextView
         android:id="@+id/maturityDate"
         android:layout_width="wrap_content"
@@ -53,8 +65,6 @@
         android:textSize="14sp"
         android:textColor="#555"
         android:layout_marginTop="2dp"/>
-
-
 
     <!-- BUTTONS -->
     <LinearLayout

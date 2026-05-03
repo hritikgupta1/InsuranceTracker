@@ -25,6 +25,8 @@ class ItemAdapter(
     class ViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         val title: TextView = itemView.findViewById(R.id.title)
         val amount: TextView = itemView.findViewById(R.id.amount)
+
+        val refNo: TextView = itemView.findViewById(R.id.refNo)
         val days: TextView = itemView.findViewById(R.id.daysLeft)
 
         // ✅ NEW
@@ -51,25 +53,31 @@ class ItemAdapter(
         val opening = item["openingDate"] as? Long ?: 0L
         val id = item["id"]?.toString() ?: ""
 
-        holder.title.text = "$bank (FD: $fd)"
+        holder.title.text = bank
         holder.amount.text = "₹ $amount"
+        holder.refNo.text = "Ref No: $fd"
+
 
         // ✅ DATE FORMAT
         holder.openDate.text = "Opening: ${formatDate(opening)}"
         holder.maturityDate.text = "Maturity: ${formatDate(maturity)}"
 
         // ✅ DAYS LEFT
-        val today = System.currentTimeMillis()
-        val daysLeft = (maturity - today) / (1000 * 60 * 60 * 24)
+        val todayCal = Calendar.getInstance()
+        val maturityCal = Calendar.getInstance()
+        maturityCal.timeInMillis = maturity
 
-        holder.days.text = when {
-            maturity == 0L -> "No maturity date"
-            maturity < today -> "Expired"
-            else -> "$daysLeft days left"
+        if (maturity == 0L) {
+            holder.days.text = "No maturity date"
+        } else if (maturity < System.currentTimeMillis()) {
+            holder.days.text = "Expired"
+        } else {
+            val diff = getDateDifference(todayCal, maturityCal)
+            holder.days.text = "${diff.first}y ${diff.second}m ${diff.third}d left"
         }
 
         // ✅ LIGHT COLOR CODING
-        if (maturity < today && maturity != 0L) {
+        if (maturity < System.currentTimeMillis() && maturity != 0L) {
             holder.itemView.setBackgroundColor(Color.parseColor("#FFCDD2")) // light red
         } else {
             holder.itemView.setBackgroundColor(Color.parseColor("#C8E6C9")) // light green
@@ -108,5 +116,26 @@ class ItemAdapter(
         val cal = Calendar.getInstance()
         cal.timeInMillis = millis
         return "${cal.get(Calendar.DAY_OF_MONTH)}/${cal.get(Calendar.MONTH) + 1}/${cal.get(Calendar.YEAR)}"
+    }
+
+    private fun getDateDifference(start: Calendar, end: Calendar): Triple<Int, Int, Int> {
+
+        var years = end.get(Calendar.YEAR) - start.get(Calendar.YEAR)
+        var months = end.get(Calendar.MONTH) - start.get(Calendar.MONTH)
+        var days = end.get(Calendar.DAY_OF_MONTH) - start.get(Calendar.DAY_OF_MONTH)
+
+        if (days < 0) {
+            months--
+            val temp = start.clone() as Calendar
+            temp.add(Calendar.MONTH, 1)
+            days += temp.getActualMaximum(Calendar.DAY_OF_MONTH)
+        }
+
+        if (months < 0) {
+            years--
+            months += 12
+        }
+
+        return Triple(years, months, days)
     }
 }
