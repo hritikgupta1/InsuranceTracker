@@ -1,0 +1,41 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.example.insurancetracker">
+
+    <application
+        android:allowBackup="true"
+        android:label="InsuranceTracker"
+        android:theme="@style/Theme.Material3.DayNight.NoActionBar">
+
+        <!-- ✅ Launcher Activity MUST be true -->
+        <activity
+            android:name=".activities.LoginActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+
+        <!-- ✅ Other Activities = false -->
+        <activity
+            android:name=".activities.MainActivity"
+            android:exported="false"/>
+
+        <activity
+            android:name=".activities.AddEditActivity"
+            android:exported="false"/>
+
+        <activity
+            android:name=".activities.ListActivity"
+            android:exported="false"/>
+
+        <activity
+            android:name=".activities.DynamicTableActivity"
+            android:exported="false"/>
+
+        <activity
+            android:name=".activities.RegisterActivity"
+            android:exported="false"/>
+
+    </application>
+</manifest>

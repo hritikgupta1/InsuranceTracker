@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginHorizontal="12dp"
+    android:layout_marginVertical="6dp"
+    android:padding="16dp"
+    android:orientation="vertical"
+    android:background="@drawable/card_bg"
+    android:elevation="2dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginBottom="6dp">
+
+        <!-- BANK NAME -->
+        <TextView
+            android:id="@+id/title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="SBI"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:textColor="#222222"/>
+
+        <!-- TYPE BADGE -->
+        <TextView
+            android:id="@+id/typeBadge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Investment"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:textColor="@android:color/white"
+            android:background="#1976D2"
+            android:paddingHorizontal="8dp"
+            android:paddingVertical="4dp"/>
+    </LinearLayout>
+
+    <!-- REF NO -->
+    <TextView
+        android:id="@+id/refNo"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Ref No: 12345"
+        android:textSize="14sp"
+        android:textColor="#555555"
+        android:layout_marginBottom="4dp"/>
+
+    <!-- AMOUNT -->
+    <TextView
+        android:id="@+id/amount"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="₹ 50,000"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:textColor="#2E7D32"
+        android:layout_marginBottom="6dp"/>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginBottom="4dp">
+
+        <!-- OPEN DATE -->
+        <TextView
+            android:id="@+id/openDate"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Opening: 01/01/2024"
+            android:textSize="12sp"
+            android:textColor="#666666"/>
+
+        <!-- MATURITY DATE -->
+        <TextView
+            android:id="@+id/maturityDate"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Maturity: 01/01/2025"
+            android:textSize="12sp"
+            android:textColor="#666666"
+            android:gravity="end"/>
+    </LinearLayout>
+
+    <!-- EXTRA / DYNAMIC FIELDS INFO -->
+    <TextView
+        android:id="@+id/extraFieldsTv"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text=""
+        android:textSize="13sp"
+        android:textColor="#333333"
+        android:visibility="gone"
+        android:layout_marginBottom="4dp"/>
+
+    <!-- DAYS LEFT -->
+    <TextView
+        android:id="@+id/daysLeft"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="120 days left"
+        android:textSize="13sp"
+        android:textStyle="bold"
+        android:textColor="#D32F2F"
+        android:layout_marginBottom="12dp"/>
+
+    <!-- BUTTONS -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/editBtn"
+            android:layout_width="0dp"
+            android:layout_height="40dp"
+            android:layout_weight="1"
+            android:text="Edit"
+            android:textSize="13sp"
+            android:backgroundTint="#42A5F5"
+            android:textColor="@android:color/white"/>
+
+        <Button
+            android:id="@+id/deleteBtn"
+            android:layout_width="0dp"
+            android:layout_height="40dp"
+            android:layout_weight="1"
+            android:text="Delete"
+            android:textSize="13sp"
+            android:backgroundTint="#EF5350"
+            android:textColor="@android:color/white"
+            android:layout_marginStart="8dp"/>
+
+    </LinearLayout>
+
+</LinearLayout>
